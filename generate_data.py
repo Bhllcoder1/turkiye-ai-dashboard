@@ -41,7 +41,7 @@ def slugify(name):
 # PARSE TRAI COMPANIES (name + slug only, from master_database.md)
 # ═══════════════════════════════════════════════════════════════════
 
-with open(f"{BASE}/master_database.md") as f:
+with open(f"{BASE}/master_database.md", encoding="utf-8") as f:
     md = f.read()
 
 trai_raw = re.findall(r'\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([a-z0-9][a-z0-9-]+[a-z0-9])\s*\|', md)
@@ -407,6 +407,6 @@ output = {
 }
 
 out_path = f"{BASE}/dashboard/data.json"
-with open(out_path, "w") as f:
+with open(out_path, "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 print(f"\nWritten: {out_path} ({os.path.getsize(out_path)/1024:.0f}KB)")
